@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+    font-family: 'POORICH';
+    src: url('../fonts/POORICH.TTF') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --red: #8B1A1A;
+    --red-dark: #6e1414;
+    --text: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 80px);
+    max-width: 1000px;
+    background: var(--red);
+    border-radius: 15px;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+}
+
+nav .logo {
+    font-family: 'POORICH', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+nav ul li {
+    cursor: pointer;
+}
+
+nav ul li a {
+    font-family: 'POORICH', serif;
+    font-size: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+nav ul li a:hover {
+    opacity: 1;
+}
+
+/* ===== HERO ===== */
+header {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://disparpora.serangkota.go.id/po-content/uploads/serkot.jpg') center/cover no-repeat;
+    filter: brightness(0.60);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 60px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+.hero-text p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.85;
+    max-width: 480px;
+    margin-bottom: 36px;
+}
+
+.btn-discover {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+}
+
+.btn-discover:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== IMAGE GRID ===== */
+.hero-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.hero-images .img-card {
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-images .img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.hero-images .img-card:hover img {
+    transform: scale(1.05);
+}
+
+.hero-images .img-card.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/7;
+}
+
+.hero-images .img-card.wide img {
+    object-position: center center;
+}
+
+/* ===== SECTION INFORMASI ===== */
+.informasi {
+    background: #f5f0e8;
+    color: #1a1a1a;
+    padding: 80px 60px;
+    text-align: center;
+}
+
+.informasi h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+}
+
+.informasi-sub {
+    max-width: 800px;
+    margin: 0 auto 48px;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 48px;
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.info-card {
+    background: #4a2210;
+    border-radius: 16px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(74, 34, 16, 0.3);
+}
+
+.info-icon {
+    color: #fff;
+    opacity: 0.9;
+}
+
+.info-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.info-card p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== SECTION KERAGAMAN ===== */
+.keragaman {
+    background: #f5f0e8;
+    color: #1a1a1a;
+    padding: 80px 60px;
+}
+
+.keragaman-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+}
+
+.keragaman-intro h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2e1a0e;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.keragaman-intro p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+.keragaman-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.keragaman-card {
+    background: #7a0f0f;
+    padding: 32px 24px;
+    color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.keragaman-card:nth-child(1) { border-radius: 0px 30px 0px 30px; }
+.keragaman-card:nth-child(2) { border-radius: 30px 0px 30px 0px; }
+.keragaman-card:nth-child(3) { border-radius: 0px 30px 0px 30px; }
+.keragaman-card:nth-child(4) { border-radius: 30px 0px 30px 0px; }
+
+.keragaman-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(122, 15, 15, 0.35);
+}
+
+.keragaman-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fff;
+}
+
+.keragaman-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== ROLLING BANNER ===== */
+.rolling-banner {
+    background: #f5f0e8;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.rolling-track {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    width: max-content;
+    animation: rolling 35s linear infinite;
+    margin-bottom: 40px;
+}
+
+@keyframes rolling {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.shape {
+    flex-shrink: 0;
+    background: #4a2210;
+}
+
+.shape.square {
+    width: 80px;
+    height: 80px;
+}
+
+.shape.circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.shape.rotated {
+    transform: rotate(30deg);
+}
+
+/* ===== SECTION KULINER ===== */
+.kuliner {
+    background: #7a0f0f;
+    padding: 60px;
+    text-align: center;
+}
+
+.kuliner h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+.kuliner-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.kuliner-card {
+    background: #f5f0e8;
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kuliner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.kuliner-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 12px;
+    margin: 10px 10px 0;
+}
+
+.kuliner-card:nth-child(1) .kuliner-img {
+    background: url('https://assets.pikiran-rakyat.com/crop/188x83:1124x605/1200x675/photo/2025/05/09/1145442096.png') center/cover no-repeat;
+}
+
+.kuliner-card:nth-child(2) .kuliner-img {
+    background: url('https://serangkota.go.id/po-content/uploads/img-20250707-wa0110.jpg') center/cover no-repeat;
+}
+
+.kuliner-card:nth-child(3) .kuliner-img {
+    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq9OqsaKjhc0I32UAn3-JXLQnM1dzxD1Nc5w&s') center/cover no-repeat;
+}
+
+.kuliner-card:nth-child(4) .kuliner-img {
+    background: url('https://upload.wikimedia.org/wikipedia/commons/2/27/Angeun_Lada_Banten.jpg') center/cover no-repeat;
+}
+
+.kuliner-info {
+    padding: 16px;
+}
+
+.kuliner-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+.kuliner-info p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #f5f0e8;
+    padding: 60px;
+    border-top: 1px solid #e0d8cc;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.footer-left h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2e1a0e;
+    margin-bottom: 16px;
+}
+
+.footer-left p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #555;
+    max-width: 380px;
+}
+
+.footer-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+}
+
+.footer-col h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #7a0f0f;
+    margin-bottom: 8px;
+}
+
+.footer-col p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #444;
+}
