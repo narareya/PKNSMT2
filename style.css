@@ -334,7 +334,6 @@ header {
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--brown-dark);
-    text-decoration: underline;
     text-underline-offset: 6px;
     margin-bottom: 28px;
 }
